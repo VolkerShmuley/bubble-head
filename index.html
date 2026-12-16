@@ -6,16 +6,16 @@
   <title>Bubble Head</title>
   <style>
     :root {
-      --sky: #bfe3ff;
-      --sky-2: #ffe3f1;
-      --ink: #1f2a44;
+      --bg: #a8d8ff;
+      --ink: #000;
+      --btn: #fff3a3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+      font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
-      background: linear-gradient(160deg, var(--sky), var(--sky-2));
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -26,7 +26,7 @@
     }
     .stage {
       position: relative; width: min(340px, 70vw, 30vh); aspect-ratio: 572 / 883;
-      cursor: pointer; filter: drop-shadow(0 18px 24px rgba(31, 42, 68, 0.18));
+      cursor: pointer; z-index: 2;
     }
     .stage img { position: absolute; left: 0; width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
     .body { top: 69.08%; }
@@ -69,35 +69,30 @@
       80% { transform: rotate(4deg); }
       100% { transform: rotate(0); }
     }
-    h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin-top: 1rem; letter-spacing: -0.02em; }
     .boing-btn {
-      margin-top: 1.6rem;
-      font: inherit; font-size: clamp(3.4rem, 12vw, 5.5rem); line-height: 1;
-      padding: 0.35em 1.8em;
-      border: none; border-radius: 999px; cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #ff5fa2, #ff9a3c 55%, #ffd23f);
-      box-shadow: 0 10px 0 #c2306e, 0 18px 30px rgba(194, 48, 110, 0.35);
-      transition: transform 0.08s, box-shadow 0.08s;
-      animation: nudge 2.2s ease-in-out infinite;
+      margin-top: 2.2rem;
+      font: inherit; font-weight: 900;
+      font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 1.1;
+      position: relative; z-index: 2;
+      padding: 0.55em 1.2em;
+      color: var(--ink);
+      background: var(--btn);
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 8px 8px 0 var(--ink);
+      cursor: pointer; z-index: 2;
+      transition: transform 0.06s, box-shadow 0.06s;
       -webkit-tap-highlight-color: transparent;
     }
-    .boing-btn:hover { filter: brightness(1.07); }
     .boing-btn:active {
-      transform: translateY(8px) scale(0.97);
-      box-shadow: 0 2px 0 #c2306e, 0 6px 12px rgba(194, 48, 110, 0.3);
-      animation: none;
+      transform: translate(8px, 8px);
+      box-shadow: 0 0 0 var(--ink);
     }
-    @keyframes nudge {
-      0%, 80%, 100% { transform: rotate(0) scale(1); }
-      85% { transform: rotate(-6deg) scale(1.06); }
-      90% { transform: rotate(6deg) scale(1.06); }
-      95% { transform: rotate(-3deg) scale(1.03); }
-    }
+    .boing-btn:focus-visible { outline: 4px dashed var(--ink); outline-offset: 6px; }
     .bubble {
       position: fixed; bottom: -60px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.25) 60%, rgba(255,255,255,0.05));
-      border: 1px solid rgba(255,255,255,0.7);
+      background: #fff;
+      border: 3px solid var(--ink);
       animation: rise linear infinite;
       pointer-events: none;
     }
@@ -109,8 +104,7 @@
     <img class="body" src="assets/body.png" alt="" />
     <img class="bobble" src="assets/head.png" alt="Bubble head cartoon" />
   </div>
-  <h1>დამაჯირეგიგა</h1>
-  <button class="boing-btn" id="boing" aria-label="Bounce the head">🎈</button>
+  <button class="boing-btn" id="boing">დამაჭირე გიგა</button>
 
   <script>
     const stage = document.getElementById('stage');
